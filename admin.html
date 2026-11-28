@@ -1971,15 +1971,15 @@ function generateShipmentLabel(trackingNum,size){
   // shipping label. Sizes below are pre-tuned so the thermal 4"x6" version comfortably fits on
   // a single page with room to spare.
   const SIZES={
-    thermal:{ pageSize:'100mm 150mm', maxWidth:'420px', bodyPadding:'3mm', bandPad:'3mm 4mm',
-      logoSize:'24px', tagSize:'7px', freightTagSize:'8px', trackingLabelSize:'7px', trackingNumSize:'27px',
-      nameSize:'14px', addrSize:'12px', phoneSize:'11px', qrSize:'34mm', scanNoteSize:'7px', detailFontSize:'9px', footerSize:'6.5px' },
+    thermal:{ pageSize:'100mm 150mm', maxWidth:'420px', bodyPadding:'3mm', bandPad:'1.5mm 3.5mm',
+      logoSize:'28px', tagSize:'14px', freightTagSize:'13px', trackingLabelSize:'14px', trackingNumSize:'31px',
+      nameSize:'18px', addrSize:'16px', phoneSize:'15px', qrSize:'28mm', scanNoteSize:'14px', detailFontSize:'16px', footerSize:'12px' },
     a5:{ pageSize:'A5', maxWidth:'480px', bodyPadding:'10mm', bandPad:'4mm 6mm',
-      logoSize:'32px', tagSize:'8px', freightTagSize:'9px', trackingLabelSize:'8px', trackingNumSize:'30px',
-      nameSize:'16px', addrSize:'13px', phoneSize:'12px', qrSize:'46mm', scanNoteSize:'8px', detailFontSize:'10px', footerSize:'7.5px' },
+      logoSize:'36px', tagSize:'16px', freightTagSize:'14px', trackingLabelSize:'16px', trackingNumSize:'34px',
+      nameSize:'20px', addrSize:'17px', phoneSize:'16px', qrSize:'46mm', scanNoteSize:'16px', detailFontSize:'18px', footerSize:'16px' },
     a4:{ pageSize:'A4', maxWidth:'540px', bodyPadding:'16mm', bandPad:'5mm 7mm',
-      logoSize:'38px', tagSize:'8.5px', freightTagSize:'9.5px', trackingLabelSize:'8.5px', trackingNumSize:'34px',
-      nameSize:'18px', addrSize:'14px', phoneSize:'13px', qrSize:'56mm', scanNoteSize:'8.5px', detailFontSize:'11px', footerSize:'8px' }
+      logoSize:'42px', tagSize:'17px', freightTagSize:'15px', trackingLabelSize:'17px', trackingNumSize:'38px',
+      nameSize:'22px', addrSize:'18px', phoneSize:'17px', qrSize:'56mm', scanNoteSize:'17px', detailFontSize:'19px', footerSize:'17px' }
   };
   const cfg=SIZES[size]||SIZES.thermal;
 
@@ -1989,6 +1989,7 @@ function generateShipmentLabel(trackingNum,size){
 <head>
 <title>Shipment Label - ${s.tracking_number}</title>
 <meta charset="UTF-8"/>
+<meta name="format-detection" content="telephone=no"/>
 <style>
   @page{ size:${cfg.pageSize}; margin:0; }
   html,body{ height:100%; }
@@ -2000,22 +2001,23 @@ function generateShipmentLabel(trackingNum,size){
   .brand-band{ display:flex; align-items:center; justify-content:space-between; border-bottom-width:3px; border-bottom-color:#F47920; }
   .brand-name{ font-size:${cfg.logoSize}; font-weight:900; color:#0D1B3E; letter-spacing:-0.5px; line-height:1.1; }
   .brand-name span{ color:#F47920; }
-  .brand-tag{ font-size:${cfg.tagSize}; color:#666; letter-spacing:1px; text-transform:uppercase; margin-top:1mm; }
+  .brand-tag{ font-size:${cfg.tagSize}; color:#000; letter-spacing:1px; text-transform:uppercase; margin-top:1mm; color:#000; font-weight:800; }
   .freight-tag{ font-size:${cfg.freightTagSize}; color:#fff; background:#0D1B3E; padding:4px 10px; border-radius:3px; font-weight:700; text-transform:uppercase; white-space:nowrap; }
   .tracking-band{ text-align:center; }
-  .tracking-label{ font-size:${cfg.trackingLabelSize}; letter-spacing:2px; text-transform:uppercase; color:#666; margin-bottom:1mm; }
+  .tracking-label{ font-size:${cfg.trackingLabelSize}; letter-spacing:2px; text-transform:uppercase; color:#000; font-weight:800; margin-bottom:1mm; }
   .tracking-number{ font-size:${cfg.trackingNumSize}; font-weight:900; color:#0D1B3E; letter-spacing:1px; font-family:'Courier New',monospace; line-height:1.1; }
   .qr-band{ display:flex; flex-direction:column; align-items:center; }
   .qr-band img{ width:${cfg.qrSize}; height:${cfg.qrSize}; margin-bottom:2mm; }
-  .scan-note{ text-align:center; font-size:${cfg.scanNoteSize}; color:#666; }
+  .scan-note{ text-align:center; font-size:${cfg.scanNoteSize}; color:#000; font-weight:800; }
   .address-band .name{ font-size:${cfg.nameSize}; font-weight:900; color:#111; margin-bottom:1.5mm; }
   .address-band .addr{ font-size:${cfg.addrSize}; font-weight:700; color:#111; line-height:1.35; }
-  .address-band .phone{ font-size:${cfg.phoneSize}; color:#333; margin-top:1.5mm; font-weight:600; }
+  .address-band .phone{ font-size:${cfg.phoneSize}; color:#000; margin-top:1.5mm; font-weight:800; }
   .detail-row{ display:flex; justify-content:space-between; font-size:${cfg.detailFontSize}; }
-  .detail-row+.detail-row{ margin-top:1.8mm; }
-  .detail-row label{ color:#666; font-weight:600; }
-  .detail-row span{ color:#0D1B3E; font-weight:700; text-align:right; max-width:60%; }
-  .footer-band{ text-align:center; font-size:${cfg.footerSize}; color:#999; }
+  .detail-row+.detail-row{ margin-top:1mm; }
+  .detail-row label{ color:#000; font-weight:800; }
+  .detail-row span{ color:#000; font-weight:800; text-align:right; max-width:72%; }
+  .footer-band{ text-align:center; font-size:${cfg.footerSize}; color:#000; font-weight:800; }
+  a{ color:#000; text-decoration:none; }
 </style>
 </head>
 <body>

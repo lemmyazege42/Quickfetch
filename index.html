@@ -443,12 +443,12 @@ footer{background:var(--navy-dark);padding:56px 5% 24px;border-top:3px solid var
     <div>
       <div class="track-form-wrap">
         <h3>Track Your Shipment</h3>
-        <p>Enter your QuickFetch tracking number and the phone number or postcode used when booking.</p>
+        <p>Enter your QuickFetch tracking number and the phone number or postcode used when booking. Phone numbers must be in international format only, e.g. +234812345678 (not 0812345678).</p>
         <div class="track-input-row">
           <input type="text" id="tInput" placeholder="e.g. QFL-123456" onkeydown="if(event.key==='Enter')doTrack()"/>
         </div>
         <div class="track-input-row">
-          <input type="text" id="tPhoneInput" placeholder="Phone number or postcode used for booking" onkeydown="if(event.key==='Enter')doTrack()"/>
+          <input type="text" id="tPhoneInput" placeholder="Phone (international format only, e.g. +234812345678) or postcode" onkeydown="if(event.key==='Enter')doTrack()"/>
           <button class="track-btn" id="trackBtnEl" onclick="doTrack()">Track</button>
         </div>
         <div id="track-notfound">We couldn't verify a shipment with that tracking number and phone number/postcode together. Please double-check both, or <a href="https://wa.me/message/JGCHRVI5FZW2B1" style="color:#dc2626;">contact us on WhatsApp</a>.</div>
@@ -604,7 +604,7 @@ footer{background:var(--navy-dark);padding:56px 5% 24px;border-top:3px solid var
       <p class="sec-p">Shop from any online store worldwide and have your purchases delivered to the Quickfetch Logistics hub nearest to you. We will receive, process, and ship your items directly to your destination.</p>
       <div class="hub-box"><div class="hub-lbl">🇬🇧 UK Hub Address</div><div class="hub-addr">69 Lammas Street, Carmarthen, Wales, SA31 3AZ<br>Tel: +447405379690</div></div>
       <div class="hub-box"><div class="hub-lbl">🇺🇸 USA Hub Address</div><div class="hub-addr">Yellow Rose Way, Aubrey, Texas 76227<br>Tel: +19404883628</div></div>
-      <div class="hub-box"><div class="hub-lbl">🇳🇬 Nigeria Hub Address</div><div class="hub-addr">Shop 45, Stakeholder Car Park, Murtala Mohammed International Airport, Ikeja, Lagos<br>Tel: +2348101732427</div></div>
+      <div class="hub-box"><div class="hub-lbl">🇳🇬 Nigeria Hub Address</div><div class="hub-addr">AP Filling Station, Iyana Ipaja Roundabout, Ipaja Road, Iyana Ipaja, Lagos State, Nigeria<br>Tel: +2348101732427</div></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
         <a href="#quote" class="btn-orange" style="display:inline-block;">Get Started Today</a>
         <a href="#contact" class="btn-ghost" style="display:inline-block;border-color:var(--orange);color:var(--orange);">See Other Sites</a>
@@ -836,7 +836,7 @@ footer{background:var(--navy-dark);padding:56px 5% 24px;border-top:3px solid var
       <div class="price-card">
         <div class="p-type">Zone 1</div>
         <div class="p-amount">₦16,500</div><div class="p-unit">per kg</div>
-        <div class="p-desc">Croatia, Czech Rep., Estonia, Belgium, Denmark, France, Germany, Hungary, Lithuania, Romania, Luxembourg, Netherlands, Slovakia, Slovenia</div>
+        <div class="p-desc">Croatia, Czech Rep., Estonia, Belgium, Denmark, France, Germany, Hungary, Lithuania, Romania, Luxembourg, Netherlands, Republic of Ireland, Slovakia, Slovenia</div>
       </div>
       <div class="price-card">
         <div class="p-type">Zone 2</div>
@@ -1230,12 +1230,6 @@ footer{background:var(--navy-dark);padding:56px 5% 24px;border-top:3px solid var
     <div class="contact-card">
       <span class="cc-label">Head Office</span>
       <h3>🇳🇬 Nigeria</h3>
-      <div class="ci"><span class="ico">📍</span><span>Shop 45, Stakeholder Car Park, Murtala Mohammed International Airport, Ikeja, Lagos</span></div>
-      <div class="ci"><span class="ico">📞</span><span>+2348101732427<br>+2348145883714</span></div>
-    </div>
-    <div class="contact-card">
-      <span class="cc-label">South West Regional Hub</span>
-      <h3>🇳🇬 Nigeria</h3>
       <div class="ci"><span class="ico">📍</span><span>AP Filling Station, Iyana Ipaja Roundabout, Ipaja Road, Iyana Ipaja, Lagos State, Nigeria</span></div>
       <div class="ci"><span class="ico">📞</span><span>+2347047003557<br>+2348101732427</span></div>
     </div>
@@ -1256,12 +1250,6 @@ footer{background:var(--navy-dark);padding:56px 5% 24px;border-top:3px solid var
       <h3>🇬🇧 United Kingdom</h3>
       <div class="ci"><span class="ico">📍</span><span>69 Lammas Street, Carmarthen, SA31 3AZ</span></div>
       <div class="ci"><span class="ico">📞</span><span>+447480247770</span></div>
-    </div>
-    <div class="contact-card">
-      <span class="cc-label">UK Sea Freight Hub</span>
-      <h3>🇬🇧 United Kingdom</h3>
-      <div class="ci"><span class="ico">📍</span><span>CSM Haulage, Oliver Close, West Thurrock, Grays, Essex RM20 3EE</span></div>
-      <div class="ci"><span class="ico">📞</span><span>+447459547566</span></div>
     </div>
     <div class="contact-card">
       <span class="cc-label">USA Hub</span>
@@ -1306,6 +1294,12 @@ footer{background:var(--navy-dark);padding:56px 5% 24px;border-top:3px solid var
 
   <h3 style="font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin:32px 0 14px;">South-West Hub</h3>
   <div class="contact-grid">
+    <div class="contact-card">
+      <span class="cc-label">Abbas Cargo</span>
+      <h3>🇳🇬 Nigeria</h3>
+      <div class="ci"><span class="ico">📍</span><span>Shop 45, Stakeholder Car Park, Murtala Mohammed International Airport, Ikeja, Lagos</span></div>
+      <div class="ci"><span class="ico">📞</span><span>+2348101732427<br>+2348145883714</span></div>
+    </div>
     <div class="contact-card">
       <span class="cc-label">Sendmate Logistics Ltd</span>
       <h3>🇳🇬 Nigeria</h3>
